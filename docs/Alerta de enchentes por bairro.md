@@ -5,7 +5,7 @@ Documentação do projeto: definições, planejamento e implementação da v0.1
 - **Disciplina:** Fundamentos de Programação
 - **Projeto:** Alerta de Enchentes por Bairro
 - **Etapas de referência:** Entrega 1 — definições e planejamento; Entrega 2 — implementação e demonstração da v0.1.
-- **Equipe:** [Inserir nomes dos integrantes]
+- **Equipe:** Guilherme Saldanha, João Pedro Bandeira e Matheus Amazonas
 
 > **Nota sobre o escopo:** Este documento apresenta as definições e o planejamento da primeira versão do projeto, além da estrutura para registrar sua implementação. A proposta utiliza pontos historicamente problemáticos cadastrados pela equipe e rotas alternativas simuladas. O sistema não realiza previsões meteorológicas, não monitora o nível da água em tempo real e não emite alertas oficiais de enchentes. As informações têm caráter orientativo e servem como apoio ao planejamento do deslocamento.
 

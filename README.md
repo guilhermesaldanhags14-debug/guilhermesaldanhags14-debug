@@ -4,6 +4,8 @@ Protótipo v0.1 de apoio ao planejamento de deslocamentos em períodos de chuva.
 
 **O sistema não faz previsão do tempo, não monitora o nível da água e não emite alertas oficiais.** Os dados são registros históricos de referência e não confirmam a situação atual das ruas. Em risco, siga a Defesa Civil (199) e os Bombeiros (193).
 
+**Equipe:** Guilherme Saldanha, João Pedro Bandeira e Matheus Amazonas.
+
 ## Como usar
 
 Abra o arquivo `index.html` no navegador. Não precisa instalar nada.
