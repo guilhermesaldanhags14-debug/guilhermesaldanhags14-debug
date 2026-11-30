@@ -435,7 +435,7 @@ O registro deve apresentar as contribuições efetivamente realizadas, com link 
 
 | Integrante | O que fez na v0.2 | Link da contribuição | Como conferiu |
 |---|---|---|---|
-| [Integrante 1] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
+| Guilherme Saldnha| [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
 | [Integrante 2] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
 | [Integrante 3] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
 
