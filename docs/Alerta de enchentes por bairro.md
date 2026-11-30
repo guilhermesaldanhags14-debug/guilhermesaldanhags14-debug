@@ -230,7 +230,6 @@ Cada integrante deverá registrar o que realmente realizou durante o planejament
 | [Integrante 1] | T01: Consolidou o problema, o usuário principal e o objetivo do projeto. T05: Organizou a documentação e o repositório. | Conferiu se a proposta atende à necessidade de planejamento do deslocamento e se a documentação está organizada. |
 | [Integrante 2] | T02: Revisou os requisitos funcionais e não funcionais. T06: Planejou a entrada e a validação dos pontos. | Conferiu se os requisitos estão ligados às regras e se as entradas inválidas possuem tratamento. |
 | [Integrante 3] | T03: Definiu o mapa de referência, os trechos e as classificações históricas. T07: Planejou o cálculo das rotas. | Conferiu se as classificações e penalidades produzem resultados coerentes com as regras estabelecidas. |
-| [Integrante 4] | T04: Elaborou os critérios de aceitação. T08: Planejou a apresentação das rotas e orientações. | Conferiu se os resultados esperados correspondem aos requisitos e às regras de negócio. |
 
 > O registro deverá ser atualizado de acordo com as contribuições reais de cada integrante. Não devem ser registradas atividades que ainda não foram realizadas.
 
@@ -381,7 +380,6 @@ O registro individual da Entrega 2 deverá apresentar as contribuições efetiva
 | [Integrante 1] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
 | [Integrante 2] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
 | [Integrante 3] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
-| [Integrante 4] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
 
 ---
 
@@ -440,7 +438,6 @@ O registro deve apresentar as contribuições efetivamente realizadas, com link 
 | [Integrante 1] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
 | [Integrante 2] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
 | [Integrante 3] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
-| [Integrante 4] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
 
 ---
 
