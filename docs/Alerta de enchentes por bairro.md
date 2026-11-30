@@ -436,7 +436,7 @@ O registro deve apresentar as contribuições efetivamente realizadas, com link 
 | Integrante | O que fez na v0.2 | Link da contribuição | Como conferiu |
 |---|---|---|---|
 | Guilherme Saldanha (@guilhermesaldanhags14-debug) | Escolheu a melhoria da v0.2 (opção de evitar trechos com histórico moderado ou alto) e atualizou a documentação do projeto com a seção 11, com apoio de IA. | https://github.com/guilhermesaldanhags14-debug/guilhermesaldanhags14-debug/blob/main/docs/Alerta%20de%20enchentes%20por%20bairro.md | [Descrever como conferiu.] |
-| [Integrante 2] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
+| Matheus Amazonas| Elaboração dos slides, organização das informações do projeto para apresentação e explicação das funcionalidades, regras de negócio e limitações do sistema.| MatheusAmazonas10] | Comparação do conteúdo dos slides com a documentação do projeto.|
 | [Integrante 3] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
 
 ---
