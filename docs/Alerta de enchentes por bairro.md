@@ -378,7 +378,7 @@ O registro individual da Entrega 2 deverá apresentar as contribuições efetiva
 | Integrante | O que fez na Entrega 2 | Link da contribuição | Como conferiu |
 |---|---|---|---|
 | Guilherme Saldanha (@guilhermesaldanhags14-debug) | Elaborou a documentação do projeto no repositório do GitHub (definições, requisitos, regras de negócio, critérios de aceitação e o registro da Entrega 2) e escreveu o roteiro da apresentação. A redação e o protótipo contaram com apoio de IA. | guilhermesaldanhags14-debug| [Descrever como conferiu.] |
-| [Integrante 2] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
+| Matheus Amazonas| | @MatheusAmazonas10| Elaborou os slides da apresentação com apoio de IA, organizando os objetivos, requisitos, funcionamento e escopo da aplicação.|
 | [Integrante 3] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
 
 ---
@@ -436,7 +436,7 @@ O registro deve apresentar as contribuições efetivamente realizadas, com link 
 | Integrante | O que fez na v0.2 | Link da contribuição | Como conferiu |
 |---|---|---|---|
 | Guilherme Saldanha (@guilhermesaldanhags14-debug) | Escolheu a melhoria da v0.2 (opção de evitar trechos com histórico moderado ou alto) e atualizou a documentação do projeto com a seção 11, com apoio de IA. | guilhermesaldanhags14-debug | [Descrever como conferiu.] |
-| Matheus Amazonas| Elaboração dos slides, organização das informações do projeto para apresentação e explicação das funcionalidades, regras de negócio e limitações do sistema.| MatheusAmazonas10] | Comparação do conteúdo dos slides com a documentação do projeto.|
+| Matheus Amazonas| Elaboração dos slides, organização das informações do projeto para apresentação e explicação das funcionalidades, regras de negócio e limitações do sistema.| @MatheusAmazonas10] | Comparação do conteúdo dos slides com a documentação do projeto.|
 | [Integrante 3] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
 
 ---
