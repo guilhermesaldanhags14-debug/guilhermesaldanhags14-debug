@@ -8,6 +8,9 @@ Protótipo v0.1 de apoio ao planejamento de deslocamentos em períodos de chuva.
 
 Abra o arquivo `index.html` no navegador. Não precisa instalar nada.
 
+- **v0.1:** escolha origem e destino. Se quiser, simule um trecho bloqueado.
+- **v0.2:** marque "Evitar trechos com histórico moderado ou alto". Se existir rota sem esses trechos, ela é usada. Se não existir, o sistema avisa e mostra a rota recomendada sem a opção.
+
 ## Arquivos
 
 | Arquivo | O que tem |

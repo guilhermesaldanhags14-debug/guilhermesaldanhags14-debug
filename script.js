@@ -10,6 +10,7 @@
     destino: document.getElementById("destino"),
     formulario: document.getElementById("formulario"),
     listaBloqueios: document.getElementById("lista-bloqueios"),
+    evitar: document.getElementById("evitar-atencao"),
     erro: document.getElementById("erro"),
     resultado: document.getElementById("resultado"),
     avisoTopo: document.getElementById("aviso-topo"),
@@ -120,10 +121,28 @@
                 esc(res.bloqueados.join(", ")) + ".</p>";
       }
 
+      if (res.evitando) {
+        html += '<p class="nota">Opção ativa: evitar trechos com histórico moderado ou alto (' +
+                esc(res.trechosEvitados.join(", ")) + ").</p>";
+      }
+      if (res.opcaoSemRota) {
+        html += '<div class="aviso"><strong>Atenção:</strong> ' + esc(res.mensagemOpcao) + "</div>";
+      }
+
       const r = res.recomendada;
-      html += '<div class="rota-recomendada"><h3>Rota recomendada</h3>' +
+      html += '<div class="rota-recomendada"><h3>' +
+              (res.opcaoSemRota ? "Rota recomendada (sem a opção)" : "Rota recomendada") + "</h3>" +
               '<p class="caminho">' + esc(Regras.formatarRota(r)) + "</p>" +
               resumoDaRota(r) + listaDeTrechos(r) + pontosDeAtencao(r) + "</div>";
+
+      if (res.semOpcao) {
+        const s = res.semOpcao;
+        html += '<div class="rota-evitada"><h3>Rota recomendada sem a opção</h3>' +
+                '<p class="caminho">' + esc(Regras.formatarRota(s)) + "</p>" +
+                resumoDaRota(s) +
+                '<p class="nota">Esta seria a rota recomendada sem a opção, mas passa por trechos com histórico moderado ou alto.</p>' +
+                pontosDeAtencao(s) + "</div>";
+      }
 
       if (res.evitada) {
         const e = res.evitada;
@@ -132,7 +151,7 @@
                 resumoDaRota(e) +
                 '<p class="nota">Esta rota leva menos tempo, mas passa por mais pontos com histórico de alagamento, por isso tem custo maior.</p>' +
                 pontosDeAtencao(e) + "</div>";
-      } else if (!res.temAlternativa) {
+      } else if (!res.temAlternativa && !res.evitando) {
         html += '<p class="nota">Não existe rota alternativa cadastrada para este percurso. A rota acima é a única disponível no mapa.</p>';
       }
 
@@ -168,7 +187,8 @@
     }
 
     // As regras trabalham com uma lista de bloqueios e não alteram o mapa original.
-    mostrarResultado(Regras.calcularRotas(origem, destino, MAPA, bloqueadosMarcados()), origem, destino);
+    const opcoes = { evitarAtencao: el.evitar.checked };
+    mostrarResultado(Regras.calcularRotas(origem, destino, MAPA, bloqueadosMarcados(), opcoes), origem, destino);
   }
 
   el.avisoTopo.textContent = MAPA.textos.aviso;

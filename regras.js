@@ -126,7 +126,7 @@
 
   // RN07: a rota recomendada é a de menor custo total; no empate, a de menor tempo.
   // "evitada" é a rota de menor tempo, quando ela não é a recomendada (a alternativa simulada).
-  function calcularRotas(origem, destino, mapa, bloqueados) {
+  function calcularBase(origem, destino, mapa, bloqueados) {
     const validacao = validarPontos(origem, destino, mapa);
     if (!validacao.ok) {
       return { ok: false, tipo: "entrada-invalida", mensagem: validacao.mensagem, rotas: [] };
@@ -171,6 +171,55 @@
     };
   }
 
+  // v0.2 (RF15, RN17): níveis de histórico que a opção "evitar" exclui.
+  const NIVEIS_EVITADOS = ["moderado", "alto"];
+
+  // Trechos com histórico moderado ou alto. Baixo, sem registro e trecho sem
+  // classificação válida (tratado como "sem registro", RN12) não são evitados.
+  function trechosParaEvitar(mapa) {
+    return Object.keys(mapa.trechos).filter(function (id) {
+      return NIVEIS_EVITADOS.indexOf(nivelDoTrecho(mapa.trechos[id], mapa)) !== -1;
+    });
+  }
+
+  // Ponto de entrada das rotas. "opcoes.evitarAtencao" liga a opção da v0.2.
+  function calcularRotas(origem, destino, mapa, bloqueados, opcoes) {
+    const base = calcularBase(origem, destino, mapa, bloqueados);
+
+    // RN19: com a opção desmarcada, o resultado é exatamente o da v0.1.
+    if (!opcoes || !opcoes.evitarAtencao) return base;
+
+    // Entrada inválida ou sem nenhum caminho cadastrado: não há o que evitar.
+    if (!base.ok) return base;
+
+    const evitados = trechosParaEvitar(mapa);
+    const bloqueadosComEvitados = normalizarBloqueados(bloqueados, mapa).concat(evitados);
+    const semAtencao = calcularBase(origem, destino, mapa, bloqueadosComEvitados);
+
+    // RN17: existe rota sem trechos moderados ou altos; vale a de menor custo entre elas.
+    if (semAtencao.ok) {
+      const igualBase = chaveDaRota(semAtencao.recomendada) === chaveDaRota(base.recomendada);
+      return Object.assign({}, semAtencao, {
+        bloqueados: base.bloqueados,
+        evitando: true,
+        trechosEvitados: evitados,
+        semOpcao: igualBase ? null : base.recomendada
+      });
+    }
+
+    // RN18: não existe rota sem esses trechos; avisa e mostra a rota da v0.1.
+    return Object.assign({}, base, {
+      evitando: true,
+      trechosEvitados: evitados,
+      semOpcao: null,
+      opcaoSemRota: true,
+      mensagemOpcao:
+        "Não existe rota que evite todos os trechos com histórico moderado ou alto entre " +
+        origem + " e " + destino +
+        ". Esta é a rota recomendada sem a opção, e ela passa por pontos de atenção."
+    });
+  }
+
   function formatarRota(rota) {
     return rota.pontos.join(" → ");
   }
@@ -185,6 +234,7 @@
     calcularCustoTrecho: calcularCustoTrecho,
     listarCaminhos: listarCaminhos,
     avaliarCaminho: avaliarCaminho,
+    trechosParaEvitar: trechosParaEvitar,
     calcularRotas: calcularRotas,
     formatarRota: formatarRota,
     formatarMinutos: formatarMinutos

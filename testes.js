@@ -169,6 +169,102 @@ function executarTestes(Regras, MAPA) {
     igual(d.nivel, "sem registro", "nível desconhecido");
   });
 
+  // ---- v0.2: opção "evitar trechos com histórico moderado ou alto" (RF15, RN17 a RN19) ----
+  const OPCAO = { evitarAtencao: true };
+
+  teste("CA11: com a opção, E1 → E4 segue E1 → E3 → E4 (custo 25) e lista os trechos evitados", function () {
+    const r = Regras.calcularRotas("E1", "E4", MAPA, [], OPCAO);
+    verdadeiro(r.ok && r.evitando, "esperava rota com a opção ativa");
+    igual(r.recomendada.pontos, ["E1", "E3", "E4"]);
+    igual(r.recomendada.custo, 25, "custo");
+    igual(r.trechosEvitados, ["T1", "T2", "T5"]);
+    verdadeiro(!r.opcaoSemRota, "não deveria cair no aviso");
+    verdadeiro(r.recomendada.atencao.every(function (t) { return t.nivel === "baixo"; }), "só trecho de nível baixo");
+  });
+
+  teste("CA12: com a opção, E2 → E4 não tem rota sem moderado/alto: avisa e mostra a rota da v0.1 (RN18)", function () {
+    const r = Regras.calcularRotas("E2", "E4", MAPA, [], OPCAO);
+    verdadeiro(r.ok, "esperava a rota da v0.1");
+    igual(r.opcaoSemRota, true, "opcaoSemRota");
+    verdadeiro(r.mensagemOpcao.indexOf("Não existe rota que evite") !== -1, "mensagem: " + r.mensagemOpcao);
+    igual(r.recomendada.pontos, ["E2", "E4"]);
+    igual(r.recomendada.tempo, 12, "tempo");
+    igual(r.recomendada.custo, 22, "custo");
+  });
+
+  teste("CA13: com a opção desmarcada o resultado é exatamente o da v0.1 (RN19)", function () {
+    const pares = [["E1", "E4"], ["E2", "E4"], ["E3", "E1"], ["E4", "E2"]];
+    [[], ["T3"], ["T1", "T3"]].forEach(function (bloqueios) {
+      pares.forEach(function (p) {
+        const v01 = Regras.calcularRotas(p[0], p[1], MAPA, bloqueios);
+        const desmarcada = Regras.calcularRotas(p[0], p[1], MAPA, bloqueios, { evitarAtencao: false });
+        igual(desmarcada, v01, p.join("→") + " com bloqueios " + bloqueios.join(","));
+        verdadeiro(!desmarcada.evitando, "não pode marcar a opção como ativa");
+      });
+    });
+  });
+
+  teste("CA14: com T3 bloqueado e a opção, E1 → E4 avisa e mostra E1 → E2 → E4 (custo 62)", function () {
+    const r = Regras.calcularRotas("E1", "E4", MAPA, ["T3"], OPCAO);
+    verdadeiro(r.ok && r.opcaoSemRota, "esperava o aviso de que não há rota sem moderado/alto");
+    igual(r.recomendada.pontos, ["E1", "E2", "E4"]);
+    igual(r.recomendada.custo, 62, "custo");
+    igual(r.bloqueados, ["T3"], "bloqueios da simulação");
+  });
+
+  teste("RN17: a opção troca a rota quando existe alternativa sem moderado/alto (mapa de teste)", function () {
+    const mapaDeTeste = {
+      pontos: { A: {}, B: {}, C: {}, D: {} },
+      trechos: {
+        X1: { de: "A", para: "B", tempo: 10, historico: "moderado" },
+        X2: { de: "B", para: "D", tempo: 10, historico: "sem registro" },
+        X3: { de: "A", para: "C", tempo: 30, historico: "baixo" },
+        X4: { de: "C", para: "D", tempo: 30, historico: "sem registro" }
+      },
+      penalidades: MAPA.penalidades
+    };
+    const sem = Regras.calcularRotas("A", "D", mapaDeTeste, []);
+    igual(sem.recomendada.pontos, ["A", "B", "D"], "sem a opção");
+    igual(sem.recomendada.custo, 30, "custo sem a opção");
+    const com = Regras.calcularRotas("A", "D", mapaDeTeste, [], OPCAO);
+    igual(com.recomendada.pontos, ["A", "C", "D"], "com a opção");
+    igual(com.recomendada.custo, 60, "custo com a opção");
+    igual(com.trechosEvitados, ["X1"]);
+    verdadeiro(com.semOpcao !== null, "deve mostrar a rota sem a opção");
+    igual(com.semOpcao.pontos, ["A", "B", "D"], "rota sem a opção");
+  });
+
+  teste("RN17: trechos baixo e sem registro não são evitados; trecho sem classificação válida também não", function () {
+    igual(Regras.trechosParaEvitar(MAPA), ["T1", "T2", "T5"]);
+    const m = {
+      pontos: {},
+      trechos: {
+        Z1: { de: "A", para: "B", tempo: 5 },
+        Z2: { de: "A", para: "B", tempo: 5, historico: "extremo" }
+      },
+      penalidades: MAPA.penalidades
+    };
+    igual(Regras.trechosParaEvitar(m), [], "trecho sem classificação não é evitado");
+  });
+
+  teste("A opção não altera o mapa original", function () {
+    const antes = JSON.stringify(MAPA);
+    Regras.calcularRotas("E1", "E4", MAPA, ["T3"], OPCAO);
+    Regras.calcularRotas("E2", "E4", MAPA, [], OPCAO);
+    igual(JSON.stringify(MAPA), antes, "o mapa mudou");
+  });
+
+  teste("Com a opção, entrada inválida continua sendo recusada (RN01, RN02)", function () {
+    const r = Regras.calcularRotas("E2", "E2", MAPA, [], OPCAO);
+    verdadeiro(!r.ok && r.tipo === "entrada-invalida", "esperava entrada inválida");
+  });
+
+  teste("Com a opção, sem caminho cadastrado continua informando que não há rota (RN09)", function () {
+    const r = Regras.calcularRotas("E1", "E4", MAPA, ["T1", "T3"], OPCAO);
+    verdadeiro(!r.ok && r.tipo === "sem-rota", "esperava sem rota");
+    igual(r.rotas.length, 0, "não pode inventar rota");
+  });
+
   return resultados;
 }
 

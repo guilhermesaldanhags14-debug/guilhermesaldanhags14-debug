@@ -41,6 +41,15 @@
           <div id="lista-bloqueios" class="lista-bloqueios"></div>
         </fieldset>
 
+        <fieldset class="opcao">
+          <legend>Preferência de rota <span class="opcional">(opcional)</span></legend>
+          <label class="opcao-linha">
+            <input type="checkbox" id="evitar-atencao" name="evitar-atencao">
+            Evitar trechos com histórico moderado ou alto
+          </label>
+          <p class="ajuda">Se existir rota sem esses trechos, ela é usada. Se não existir, o sistema avisa e mostra a rota recomendada sem a opção.</p>
+        </fieldset>
+
         <div id="erro" class="erro" role="alert" hidden></div>
 
         <button type="submit" class="botao">Calcular rota</button>
@@ -51,7 +60,7 @@
 
     <section class="cartao" aria-labelledby="titulo-mapa">
       <h2 id="titulo-mapa">Mapa cadastrado</h2>
-      <p class="ajuda">Dados ilustrativos da v0.1. Não são medições reais nem informações oficiais.</p>
+      <p class="ajuda">Dados ilustrativos. Não são medições reais nem informações oficiais.</p>
       <h3>Pontos de referência</h3>
       <div class="tabela-rolagem">
         <table id="tabela-pontos"></table>

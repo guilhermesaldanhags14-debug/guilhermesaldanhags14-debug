@@ -91,6 +91,22 @@ a:focus-visible {
   border: 1px dashed var(--borda);
   border-radius: 8px;
 }
+.opcao {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border: 1px dashed var(--borda);
+  border-radius: 8px;
+}
+.opcao legend { font-weight: 600; padding: 0 6px; }
+.opcao-linha {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+.opcao-linha input { width: 18px; height: 18px; }
+.opcao .ajuda { margin-bottom: 0; }
 .bloqueios legend { font-weight: 600; padding: 0 6px; }
 .opcional { font-weight: 400; color: var(--texto-suave); }
 .ajuda { margin: 0 0 8px; color: var(--texto-suave); font-size: 0.92rem; }

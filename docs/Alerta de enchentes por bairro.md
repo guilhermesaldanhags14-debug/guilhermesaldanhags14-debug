@@ -385,6 +385,65 @@ O registro individual da Entrega 2 deverá apresentar as contribuições efetiva
 
 ---
 
+# 11. Entrega 3: implementação da v0.2
+
+Esta seção registra a melhoria implementada na v0.2. Ela usa o mesmo mapa ilustrativo da seção 5.1 (Bairros A a D). Os dados continuam sendo de referência da equipe, e não registros oficiais.
+
+**Relação com a seção 10.4.** As propostas RF10 a RF14 (ampliar o cadastro, mapa visual, cadastro administrativo, data de atualização e filtro por nível) **não foram implementadas** nesta versão. A v0.2 implementa uma outra melhoria, que as complementa: a opção de evitar os trechos mais problemáticos.
+
+## 11.1 Necessidade e proposta
+
+**Necessidade.** Quem prefere correr o mínimo de risco, por exemplo ao sair com criança ou com idoso, não tinha como pedir uma rota que fugisse dos trechos com histórico moderado ou alto. Na v0.1, esses trechos ainda podem ser escolhidos quando o custo compensa.
+
+**Proposta implementada.** Uma caixa "Evitar trechos com histórico moderado ou alto". Marcada, o sistema escolhe a rota de menor custo entre as que não passam por esses trechos. Se não existir nenhuma, avisa e mostra a rota recomendada da v0.1.
+
+## 11.2 Requisito e regras adicionais
+
+| Código | Definição |
+|---|---|
+| RF15 | Permitir que o usuário marque a opção de evitar trechos com histórico moderado ou alto. |
+| RN17 | Com a opção marcada, trechos com histórico moderado ou alto não podem fazer parte da rota. Trechos com histórico baixo, sem registro ou sem classificação válida não são evitados. Entre as rotas restantes, valem as regras RN03 a RN12. |
+| RN18 | Se nenhuma rota sem esses trechos existir, o sistema informa isso e mostra a rota recomendada da v0.1, com aviso claro de que ela passa por pontos de atenção. Se nem essa rota existir, vale a RN09. |
+| RN19 | Com a opção desmarcada, o resultado é exatamente o da v0.1. |
+
+## 11.3 Critérios de aceitação da v0.2
+
+| Código | Situação e ação | Resultado esperado | Referências |
+|---|---|---|---|
+| CA11 | Com a opção marcada, o usuário solicita E1 → E4. | O sistema seleciona E1 → E3 → E4, com custo 25, e informa que os trechos T1, T2 e T5 foram evitados. | RF15; RN17 |
+| CA12 | Com a opção marcada, o usuário solicita E2 → E4. | O sistema avisa que não existe rota que evite todos os trechos com histórico moderado ou alto e mostra E2 → E4, com 12 minutos e custo 22, identificada como a rota sem a opção. | RF15; RN18 |
+| CA13 | Com a opção desmarcada, o usuário solicita qualquer rota. | O resultado é igual ao da v0.1 (por exemplo, CA02 e CA03 continuam valendo). | RF15; RN19 |
+| CA14 | Com T3 bloqueado e a opção marcada, o usuário solicita E1 → E4. | O sistema avisa que não existe rota sem trechos moderados ou altos e mostra E1 → E2 → E4, com custo 62, mantendo a simulação do bloqueio de T3. | RF09, RF15; RN06, RN18 |
+
+Na v0.2, os testes da v0.1 (CA01 a CA10) devem ser executados de novo, com a opção desmarcada.
+
+## 11.4 Decisões tomadas na v0.2
+
+| Código | Decisão | Motivo |
+|---|---|---|
+| D8 | A opção evita os níveis moderado e alto, e mantém permitidos baixo e sem registro. | O nível baixo tem registros menos recorrentes, e bloquear tudo o que tem algum registro deixaria quase nenhum caminho disponível. |
+| D9 | Quando não há rota sem moderado ou alto, mostrar a rota da v0.1 com aviso, em vez de não mostrar rota. | O usuário ainda precisa se deslocar e merece saber o que existe, desde que o aviso deixe claro que a rota passa por pontos de atenção. |
+| D10 | Manter o mapa ilustrativo da v0.1, sem alterar nenhum valor. | Os critérios e os testes da v0.1 continuam valendo. |
+
+**Limitação conhecida do mapa ilustrativo.** Nesse mapa, o único caminho sem trechos moderados ou altos (E1 → E3 → E4) já é o recomendado na v0.1. Por isso, na tela, a opção só muda o resultado quando cai no aviso da RN18. A troca de uma rota por outra é verificada em `tests.html`, com um mapa de teste (teste da RN17).
+
+## 11.5 Registro dos testes da v0.2
+
+Os testes M10 a M13 estão no arquivo `TESTES.md`, na tabela "Testes manuais da v0.2". Os testes automáticos da v0.2 estão em `tests.html`.
+
+## 11.6 Registro de contribuição da v0.2
+
+O registro deve apresentar as contribuições efetivamente realizadas, com link para os commits e a forma de verificação.
+
+| Integrante | O que fez na v0.2 | Link da contribuição | Como conferiu |
+|---|---|---|---|
+| [Integrante 1] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
+| [Integrante 2] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
+| [Integrante 3] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
+| [Integrante 4] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
+
+---
+
 **Consideração final sobre o projeto**
 
 O Alerta de Enchentes por Bairro busca oferecer uma ferramenta simples de apoio ao planejamento dos deslocamentos durante períodos de chuva. Sua principal contribuição está em organizar informações históricas sobre pontos problemáticos e apresentar alternativas de trajetos que ajudem o usuário a tomar decisões mais conscientes antes de sair.
