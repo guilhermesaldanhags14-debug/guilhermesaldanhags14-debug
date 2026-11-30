@@ -377,7 +377,7 @@ O registro individual da Entrega 2 deverá apresentar as contribuições efetiva
 
 | Integrante | O que fez na Entrega 2 | Link da contribuição | Como conferiu |
 |---|---|---|---|
-| [Integrante 1] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
+| Guilherme Saldanha (@guilhermesaldanhags14-debug) | Elaborou a documentação do projeto no repositório do GitHub (definições, requisitos, regras de negócio, critérios de aceitação e o registro da Entrega 2) e escreveu o roteiro da apresentação. A redação e o protótipo contaram com apoio de IA. | https://github.com/guilhermesaldanhags14-debug/guilhermesaldanhags14-debug/blob/main/docs/Alerta%20de%20enchentes%20por%20bairro.md | [Descrever como conferiu.] |
 | [Integrante 2] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
 | [Integrante 3] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
 
@@ -435,7 +435,7 @@ O registro deve apresentar as contribuições efetivamente realizadas, com link 
 
 | Integrante | O que fez na v0.2 | Link da contribuição | Como conferiu |
 |---|---|---|---|
-| Guilherme Saldnha| [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
+| Guilherme Saldanha (@guilhermesaldanhags14-debug) | Escolheu a melhoria da v0.2 (opção de evitar trechos com histórico moderado ou alto) e atualizou a documentação do projeto com a seção 11, com apoio de IA. | https://github.com/guilhermesaldanhags14-debug/guilhermesaldanhags14-debug/blob/main/docs/Alerta%20de%20enchentes%20por%20bairro.md | [Descrever como conferiu.] |
 | [Integrante 2] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
 | [Integrante 3] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
 
