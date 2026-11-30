@@ -1,0 +1,24 @@
+# Alerta de Enchentes por Bairro
+
+Protótipo v0.1 de apoio ao planejamento de deslocamentos em períodos de chuva. O usuário escolhe origem e destino em um mapa simplificado, vê os pontos com histórico de alagamento cadastrado e recebe uma rota recomendada e a rota mais rápida que não foi recomendada.
+
+**O sistema não faz previsão do tempo, não monitora o nível da água e não emite alertas oficiais.** Os dados são registros históricos de referência e não confirmam a situação atual das ruas. Em risco, siga a Defesa Civil (199) e os Bombeiros (193).
+
+## Como usar
+
+Abra o arquivo `index.html` no navegador. Não precisa instalar nada.
+
+## Arquivos
+
+| Arquivo | O que tem |
+| --- | --- |
+| `index.html`, `style.css`, `script.js` | Página e interface |
+| `mapa.js` | Dados do mapa (pontos, trechos, níveis, penalidades e textos) |
+| `regras.js` | Lógica de cálculo, sem dados |
+| `tests.html`, `testes.js` | Testes automáticos (abra `tests.html` ou rode `node testes.js`) |
+| `TESTES.md` | Registro dos testes |
+| `docs/` | Documentação do projeto |
+
+## Observação
+
+O mapa usa dados ilustrativos (Bairros A a D). Antes de qualquer uso real, é preciso trocar por dados com fonte oficial.

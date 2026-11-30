@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alerta de Enchentes por Bairro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="conteudo">
+      <h1>Alerta de Enchentes por Bairro</h1>
+      <p>Planeje seu deslocamento em dias de chuva com base nos pontos que já alagaram antes.</p>
+    </div>
+  </header>
+
+  <main class="conteudo">
+    <section class="aviso" role="note" aria-label="Aviso importante">
+      <strong>Importante:</strong>
+      <span id="aviso-topo"></span>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-consulta">
+      <h2 id="titulo-consulta">Consultar deslocamento</h2>
+
+      <form id="formulario" novalidate>
+        <div class="campos">
+          <div class="campo">
+            <label for="origem">Origem</label>
+            <select id="origem" name="origem"></select>
+          </div>
+          <div class="campo">
+            <label for="destino">Destino</label>
+            <select id="destino" name="destino"></select>
+          </div>
+        </div>
+
+        <fieldset class="bloqueios">
+          <legend>Simular trecho bloqueado <span class="opcional">(opcional)</span></legend>
+          <p class="ajuda">Marque um trecho para ver como a rota muda se ele ficar intransitável. É só uma simulação.</p>
+          <div id="lista-bloqueios" class="lista-bloqueios"></div>
+        </fieldset>
+
+        <div id="erro" class="erro" role="alert" hidden></div>
+
+        <button type="submit" class="botao">Calcular rota</button>
+      </form>
+    </section>
+
+    <section id="resultado" class="cartao" aria-live="polite" hidden></section>
+
+    <section class="cartao" aria-labelledby="titulo-mapa">
+      <h2 id="titulo-mapa">Mapa cadastrado</h2>
+      <p class="ajuda">Dados ilustrativos da v0.1. Não são medições reais nem informações oficiais.</p>
+      <h3>Pontos de referência</h3>
+      <div class="tabela-rolagem">
+        <table id="tabela-pontos"></table>
+      </div>
+      <h3>Trechos</h3>
+      <div class="tabela-rolagem">
+        <table id="tabela-trechos"></table>
+      </div>
+      <h3>Níveis de atenção</h3>
+      <ul id="legenda" class="legenda"></ul>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="conteudo">
+      <p>Projeto de Fundamentos de Programação. Este sistema não faz previsão do tempo nem emite alertas oficiais.</p>
+      <p><a href="tests.html">Ver testes automáticos</a></p>
+    </div>
+  </footer>
+
+  <script src="mapa.js"></script>
+  <script src="regras.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

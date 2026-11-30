@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testes automáticos — Alerta de Enchentes por Bairro</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; max-width: 860px; margin: 24px auto; padding: 0 16px; color: #1c2733; }
+    #placar { font-size: 1.4rem; font-weight: 700; padding: 12px 16px; border-radius: 8px; margin: 16px 0; }
+    .tudo-ok { background: #e3f4e8; color: #1f7a3d; }
+    .com-falha { background: #fde8e8; color: #b3261e; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 8px 10px; border-bottom: 1px solid #d5dde6; }
+    .ok::before { content: "✔ "; color: #1f7a3d; }
+    .falhou::before { content: "✘ "; color: #b3261e; }
+    .detalhe { display: block; color: #b3261e; font-size: 0.9rem; margin-left: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Testes automáticos</h1>
+  <p>Conferem os critérios de aceitação (CA01 a CA10) e as regras de negócio com o mapa de referência.</p>
+  <div id="placar">Executando…</div>
+  <ul id="lista"></ul>
+  <p><a href="index.html">Voltar para o sistema</a></p>
+
+  <script src="mapa.js"></script>
+  <script src="regras.js"></script>
+  <script src="testes.js"></script>
+  <script>
+    const resultados = executarTestes(Regras, MAPA);
+    const aprovados = resultados.filter(function (r) { return r.ok; }).length;
+    const placar = document.getElementById("placar");
+    placar.textContent = aprovados + " de " + resultados.length + " testes aprovados";
+    placar.className = aprovados === resultados.length ? "tudo-ok" : "com-falha";
+    document.getElementById("lista").innerHTML = resultados.map(function (r) {
+      const nome = r.nome.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      const detalhe = r.ok ? "" : '<span class="detalhe">' + r.detalhe.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span>";
+      return '<li class="' + (r.ok ? "ok" : "falhou") + '">' + nome + detalhe + "</li>";
+    }).join("");
+  </script>
+</body>
+</html>
