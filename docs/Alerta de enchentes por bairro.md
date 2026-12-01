@@ -212,14 +212,14 @@ O responsável conduz a tarefa, mas não precisa realizá-la sozinho. Os nomes e
 
 | Tarefa | Resultado esperado | Responsável | Apoio ou revisão | Previsão |
 |---|---|---|---|---|
-| T01 — Consolidar usuário, problema e objetivo | Definição do público, problema e proposta do projeto. | [Integrante 1] | Toda a equipe | [Data] |
-| T02 — Revisar requisitos funcionais e não funcionais | Requisitos coerentes com as funcionalidades e limitações. | [Integrante 2] | [Integrante 3] | [Data] |
-| T03 — Definir mapa e pontos históricos | Pontos, trechos e classificações organizados. | [Integrante 3] | [Integrante 4] | [Data] |
-| T04 — Definir critérios de aceitação | Casos de teste e resultados esperados conferidos. | [Integrante 4] | [Integrante 1] | [Data] |
-| T05 — Organizar repositório e documentação | Repositório estruturado e documento atualizado. | [Integrante 1] | Toda a equipe | [Data] |
-| T06 — Planejar entrada e validação | Implementação da escolha de origem e destino. | [Integrante 2] | [Integrante 3] | [Data] |
-| T07 — Planejar o cálculo das rotas | Implementação da comparação de caminhos e penalidades. | [Integrante 3] | [Integrante 4] | [Data] |
-| T08 — Planejar resultado e orientações | Exibição das rotas, pontos problemáticos e mensagens. | [Integrante 4] | [Integrante 2] | [Data] |
+| T01 — Consolidar usuário, problema e objetivo | Definição do público, problema e proposta do projeto. | Guilherme Saldanha | Toda a equipe | [Data] |
+| T02 — Revisar requisitos funcionais e não funcionais | Requisitos coerentes com as funcionalidades e limitações. | João Pedro Bandeira | Matheus Amazonas | [Data] |
+| T03 — Definir mapa e pontos históricos | Pontos, trechos e classificações organizados. | Matheus Amazonas | Guilherme Saldanha | [Data] |
+| T04 — Definir critérios de aceitação | Casos de teste e resultados esperados conferidos. | João Pedro Bandeira | Guilherme Saldanha | [Data] |
+| T05 — Organizar repositório e documentação | Repositório estruturado e documento atualizado. | Guilherme Saldanha | Toda a equipe | [Data] |
+| T06 — Planejar entrada e validação | Implementação da escolha de origem e destino. | João Pedro Bandeira | Matheus Amazonas | [Data] |
+| T07 — Planejar o cálculo das rotas | Implementação da comparação de caminhos e penalidades. | Matheus Amazonas | João Pedro Bandeira | [Data] |
+| T08 — Planejar resultado e orientações | Exibição das rotas, pontos problemáticos e mensagens. | Guilherme Saldanha | João Pedro Bandeira | [Data] |
 
 ## 9. Registro Individual de Contribuição
 
@@ -246,9 +246,9 @@ Esta seção deverá registrar o que foi efetivamente implementado, as decisões
 
 ### Links de referência
 
-- Repositório: [Inserir link do GitHub]
+- Repositório: https://github.com/guilhermesaldanhags14-debug/guilhermesaldanhags14-debug
 - Solução publicada: [Inserir link, se houver]
-- Testes automáticos: [Inserir link, se houver]
+- Testes automáticos: `tests.html` e `testes.js` no repositório (registro em `TESTES.md`)
 - Versão no repositório: `v0.1`.
 
 ### Como executar
@@ -265,15 +265,15 @@ A tabela abaixo deverá ser preenchida após a implementação.
 
 | Item | Comportamento implementado | Referência da documentação | Onde está no código |
 |---|---|---|---|
-| Pontos de referência | Exibir os bairros e pontos cadastrados. | RF01; RN01 | [Arquivo/função] |
-| Entrada de dados | Permitir selecionar origem e destino. | RF02, RF03; RN01, RN02 | [Arquivo/função] |
-| Histórico de alagamentos | Identificar os trechos com registros históricos. | RF04, RF05; RN03 | [Arquivo/função] |
-| Cálculo das rotas | Comparar os caminhos disponíveis e suas penalidades. | RF06; RN04, RN05, RN07 | [Arquivo/função] |
-| Bloqueios simulados | Desconsiderar trechos marcados como bloqueados. | RF09; RN06 | [Arquivo/função] |
-| Resultado | Exibir rota, tempo de referência e pontos problemáticos. | RF06, RF07; RN08 | [Arquivo/função] |
-| Sem alternativa | Informar quando não existir caminho alternativo cadastrado. | RF08; RN09 | [Arquivo/função] |
-| Avisos e orientações | Apresentar as limitações e recomendações gerais. | RF07; RN10, RN11, RN12 | [Arquivo/função] |
-| Mapa separado da lógica | Manter os dados dos trechos separados do cálculo. | RNF06 | [Arquivo] |
+| Pontos de referência | Exibir os bairros e pontos cadastrados. | RF01; RN01 | `mapa.js` (pontos); `script.js` |
+| Entrada de dados | Permitir selecionar origem e destino. | RF02, RF03; RN01, RN02 | `index.html` (listas de origem e destino); `regras.js` (`validarPontos`) |
+| Histórico de alagamentos | Identificar os trechos com registros históricos. | RF04, RF05; RN03 | `mapa.js` (trechos e níveis); `regras.js` (`nivelDoTrecho`) |
+| Cálculo das rotas | Comparar os caminhos disponíveis e suas penalidades. | RF06; RN04, RN05, RN07 | `regras.js` (`listarCaminhos`, `calcularCustoTrecho`, `avaliarCaminho`, `calcularRotas`) |
+| Bloqueios simulados | Desconsiderar trechos marcados como bloqueados. | RF09; RN06 | `regras.js` (`calcularRotas`); `script.js` |
+| Resultado | Exibir rota, tempo de referência e pontos problemáticos. | RF06, RF07; RN08 | `script.js`; `regras.js` (`formatarRota`) |
+| Sem alternativa | Informar quando não existir caminho alternativo cadastrado. | RF08; RN09 | `regras.js` (`calcularRotas`); `script.js` |
+| Avisos e orientações | Apresentar as limitações e recomendações gerais. | RF07; RN10, RN11, RN12 | `mapa.js` (textos) |
+| Mapa separado da lógica | Manter os dados dos trechos separados do cálculo. | RNF06 | `mapa.js` e `regras.js` |
 
 **Fluxo principal demonstrado:** Informar origem → informar destino → validar os pontos → consultar os registros históricos → calcular os caminhos → apresentar a rota alternativa → exibir os pontos de atenção e as orientações.
 
@@ -335,15 +335,15 @@ O roteiro completo deverá apresentar os passos para repetir os testes e conferi
 
 | Teste | Entrada ou ação | Resultado esperado | Resultado observado | Situação | Responsável |
 |---|---|---|---|---|---|
-| M01 (CA01) | Abrir a página. | Exibir os quatro pontos cadastrados. | [Preencher] | [Preencher] | [Nome] |
-| M02 (CA02) | Solicitar rota E1 → E4. | Apresentar E1 → E3 → E4, com custo 25. | [Preencher] | [Preencher] | [Nome] |
-| M03 (CA03) | Consultar os pontos da rota E1 → E2 → E4. | Identificar os níveis alto e moderado. | [Preencher] | [Preencher] | [Nome] |
-| M04 (CA05) | Simular bloqueio de T3. | Apresentar E1 → E2 → E4, se disponível. | [Preencher] | [Preencher] | [Nome] |
-| M05 (CA06) | Informar uma origem inexistente. | Exibir mensagem de entrada inválida. | [Preencher] | [Preencher] | [Nome] |
-| M06 (CA07) | Informar a mesma origem e destino. | Solicitar pontos diferentes. | [Preencher] | [Preencher] | [Nome] |
-| M07 (CA08) | Solicitar uma rota sem alternativa disponível. | Informar que não existe alternativa cadastrada. | [Preencher] | [Preencher] | [Nome] |
-| M08 (CA09) | Consultar o resultado de uma rota. | Exibir o aviso sobre dados históricos e limitações. | [Preencher] | [Preencher] | [Nome] |
-| M09 (CA10) | Consultar trecho sem registro. | Informar que não há dados disponíveis. | [Preencher] | [Preencher] | [Nome] |
+| M01 (CA01) | Abrir a página. | Exibir os quatro pontos cadastrados. | Lista de origem com E1 a E4 e tabela do mapa com 4 pontos. | Aprovado (execução automatizada) | Guilherme Saldanha |
+| M02 (CA02) | Solicitar rota E1 → E4. | Apresentar E1 → E3 → E4, com custo 25. | E1 → E3 → E4, 25 min, pontuação de risco 0, custo total 25. | Aprovado (execução automatizada) | Guilherme Saldanha |
+| M03 (CA03) | Consultar os pontos da rota E1 → E2 → E4. | Identificar os níveis alto e moderado. | Rota mais rápida E1 → E2 → E4: T1 com histórico alto e T2 com histórico moderado (custo total 62). | Aprovado (execução automatizada) | Guilherme Saldanha |
+| M04 (CA05) | Simular bloqueio de T3. | Apresentar E1 → E2 → E4, se disponível. | Com T3 bloqueado: E1 → E2 → E4, custo total 62. | Aprovado (execução automatizada) | João Pedro Bandeira |
+| M05 (CA06) | Informar uma origem inexistente. | Exibir mensagem de entrada inválida. | Tela: "Escolha o ponto de origem." Função: origem "E9" não está cadastrada. | Aprovado (execução automatizada) | João Pedro Bandeira |
+| M06 (CA07) | Informar a mesma origem e destino. | Solicitar pontos diferentes. | "Origem e destino precisam ser diferentes. Escolha outro ponto." | Aprovado (execução automatizada) | João Pedro Bandeira |
+| M07 (CA08) | Solicitar uma rota sem alternativa disponível. | Informar que não existe alternativa cadastrada. | Com T1 e T3 bloqueados: "Sem rota", nenhuma rota exibida. | Aprovado (execução automatizada) | Matheus Amazonas |
+| M08 (CA09) | Consultar o resultado de uma rota. | Exibir o aviso sobre dados históricos e limitações. | Aviso no topo e "Lembrete" no fim do resultado: não é previsão do tempo nem alerta oficial, dados históricos, 199 e 193. | Aprovado (execução automatizada) | Matheus Amazonas |
+| M09 (CA10) | Consultar trecho sem registro. | Informar que não há dados disponíveis. | T4 com o selo "Sem registro": não há registro cadastrado, o que não garante que esteja livre de alagamentos. | Aprovado (execução automatizada) | Matheus Amazonas |
 
 **Importante:** Os resultados observados e a situação de cada teste deverão ser preenchidos somente depois da execução real. Não devem ser apresentados testes como aprovados sem que tenham sido realizados.
 
@@ -367,11 +367,11 @@ O código desenvolvido deverá ser conferido com base nos critérios de aceitaç
 
 | Tarefa | Resultado esperado | Responsável | Apoio ou revisão |
 |---|---|---|---|
-| T09 — Revisar entrada e validação | Conferir a seleção de origem e destino e os tratamentos de entrada inválida. | [Integrante 1] | [Integrante 2] |
-| T10 — Revisar o cálculo das rotas | Conferir a comparação dos caminhos, penalidades e bloqueios. | [Integrante 2] | [Integrante 3] |
-| T11 — Revisar a apresentação dos resultados | Conferir as informações históricas, rotas e orientações. | [Integrante 3] | [Integrante 4] |
-| T12 — Conferir o mapa e os testes | Verificar os pontos cadastrados e executar os testes automáticos. | [Integrante 4] | [Integrante 1] |
-| T13 — Integrar, publicar e documentar | Organizar a implementação, realizar os testes e atualizar a documentação. | [Integrante 1] | Toda a equipe |
+| T09 — Revisar entrada e validação | Conferir a seleção de origem e destino e os tratamentos de entrada inválida. | Guilherme Saldanha | João Pedro Bandeira |
+| T10 — Revisar o cálculo das rotas | Conferir a comparação dos caminhos, penalidades e bloqueios. | João Pedro Bandeira | Matheus Amazonas |
+| T11 — Revisar a apresentação dos resultados | Conferir as informações históricas, rotas e orientações. | Matheus Amazonas | Guilherme Saldanha |
+| T12 — Conferir o mapa e os testes | Verificar os pontos cadastrados e executar os testes automáticos. | Matheus Amazonas | Guilherme Saldanha |
+| T13 — Integrar, publicar e documentar | Organizar a implementação, realizar os testes e atualizar a documentação. | Guilherme Saldanha | Toda a equipe |
 
 O registro individual da Entrega 2 deverá apresentar as contribuições efetivamente realizadas, os arquivos modificados e a forma utilizada para verificar cada atividade.
 
