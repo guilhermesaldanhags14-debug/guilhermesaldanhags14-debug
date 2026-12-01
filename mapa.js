@@ -6,12 +6,13 @@
 const MAPA = {
   fonte: "Referência da equipe (dados ilustrativos)",
 
+  // "x" e "y" são só a posição do ponto no desenho do mapa (área de 600 x 320).
   // Pontos de referência. "historico" é o nível cadastrado para o ponto (seção 5.1).
   pontos: {
-    E1: { nome: "Ponto de origem", bairro: "Bairro A", historico: "sem registro" },
-    E2: { nome: "Ponto de referência", bairro: "Bairro B", historico: "alto" },
-    E3: { nome: "Ponto de referência", bairro: "Bairro C", historico: "baixo" },
-    E4: { nome: "Ponto de destino", bairro: "Bairro D", historico: "sem registro" }
+    E1: { nome: "Ponto de origem", bairro: "Bairro A", historico: "sem registro", x: 70, y: 160 },
+    E2: { nome: "Ponto de referência", bairro: "Bairro B", historico: "alto", x: 260, y: 60 },
+    E3: { nome: "Ponto de referência", bairro: "Bairro C", historico: "baixo", x: 260, y: 260 },
+    E4: { nome: "Ponto de destino", bairro: "Bairro D", historico: "sem registro", x: 530, y: 160 }
   },
 
   // Trechos de ligação. Podem ser percorridos nos dois sentidos.

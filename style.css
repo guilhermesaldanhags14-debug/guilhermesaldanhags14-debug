@@ -213,3 +213,23 @@ th { background: #eef3f8; }
   .campos { grid-template-columns: 1fr; }
   .topo h1 { font-size: 1.4rem; }
 }
+
+/* Mapa visual (SVG) */
+.mapa-visual { overflow-x: auto; }
+.mapa-visual svg { width: 100%; min-width: 320px; height: auto; display: block; background: #f8fafc; border: 1px solid var(--borda); border-radius: 8px; }
+.mapa-visual .trecho line { stroke-width: 5; stroke-linecap: round; fill: none; }
+.mapa-visual .trecho.nivel-sem-registro line { stroke: var(--sem-registro); stroke-dasharray: 2 9; }
+.mapa-visual .trecho.nivel-baixo line { stroke: var(--baixo); }
+.mapa-visual .trecho.nivel-moderado line { stroke: var(--moderado); stroke-dasharray: 14 7; }
+.mapa-visual .trecho.nivel-alto line { stroke: var(--alto); stroke-width: 7; }
+.mapa-visual .trecho.na-rota line { stroke-width: 10; filter: drop-shadow(0 0 3px rgba(11, 92, 171, 0.8)); }
+.mapa-visual .trecho.bloqueado line { opacity: 0.3; }
+.mapa-visual .trecho.bloqueado text { fill: var(--alto); font-weight: 700; }
+.mapa-visual .rotulo-trecho { font-size: 13px; fill: var(--texto); paint-order: stroke; stroke: #f8fafc; stroke-width: 4px; }
+.mapa-visual .no circle { fill: #fff; stroke-width: 4; }
+.mapa-visual .no.nivel-sem-registro circle { stroke: var(--sem-registro); }
+.mapa-visual .no.nivel-baixo circle { stroke: var(--baixo); }
+.mapa-visual .no.nivel-moderado circle { stroke: var(--moderado); }
+.mapa-visual .no.nivel-alto circle { stroke: var(--alto); }
+.mapa-visual .id-no { font-size: 15px; font-weight: 700; fill: var(--texto); }
+.mapa-visual .bairro-no { font-size: 13px; fill: var(--texto-suave); }

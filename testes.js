@@ -265,6 +265,14 @@ function executarTestes(Regras, MAPA) {
     igual(r.rotas.length, 0, "não pode inventar rota");
   });
 
+  teste("Todos os pontos têm posição para o desenho do mapa visual", function () {
+    Object.keys(MAPA.pontos).forEach(function (id) {
+      const p = MAPA.pontos[id];
+      verdadeiro(typeof p.x === "number" && typeof p.y === "number" && p.x >= 0 && p.x <= 600 && p.y >= 0 && p.y <= 320,
+        "o ponto " + id + " precisa de x e y dentro de 600 x 320");
+    });
+  });
+
   return resultados;
 }
 

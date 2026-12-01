@@ -16,7 +16,8 @@
     avisoTopo: document.getElementById("aviso-topo"),
     tabelaPontos: document.getElementById("tabela-pontos"),
     tabelaTrechos: document.getElementById("tabela-trechos"),
-    legenda: document.getElementById("legenda")
+    legenda: document.getElementById("legenda"),
+    mapaVisual: document.getElementById("mapa-visual")
   };
 
   // Todo texto vindo dos dados passa por aqui antes de ir para a página.
@@ -77,6 +78,47 @@
     el.legenda.innerHTML = Object.keys(MAPA.niveis).map(function (nivel) {
       return "<li>" + selo(nivel) + " " + esc(MAPA.niveis[nivel].descricao) + "</li>";
     }).join("");
+  }
+
+  // Desenho do mapa em SVG, gerado a partir dos dados (mapa.js).
+  // O nível aparece na cor e no traço da linha (RNF03); as tabelas abaixo continuam como texto.
+  function desenharMapa(rota, bloqueados) {
+    const naRota = {};
+    const bloqueio = {};
+    if (rota) rota.trechos.forEach(function (t) { naRota[t.id] = true; });
+    (bloqueados || []).forEach(function (id) { bloqueio[id] = true; });
+
+    const linhas = Object.keys(MAPA.trechos).map(function (id) {
+      const t = MAPA.trechos[id];
+      const a = MAPA.pontos[t.de];
+      const b = MAPA.pontos[t.para];
+      const nivel = Regras.nivelDoTrecho(t, MAPA);
+      const classes = "trecho " + classeNivel(nivel) + (naRota[id] ? " na-rota" : "") + (bloqueio[id] ? " bloqueado" : "");
+      const mx = (a.x + b.x) / 2;
+      const my = (a.y + b.y) / 2;
+      const rotulo = id + " · " + Regras.formatarMinutos(t.tempo) + (bloqueio[id] ? " · bloqueado" : "");
+      return (
+        '<g class="' + classes + '">' +
+        '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '"></line>' +
+        '<text x="' + mx + '" y="' + (my - 8) + '" text-anchor="middle" class="rotulo-trecho">' + esc(rotulo) + "</text>" +
+        "</g>"
+      );
+    }).join("");
+
+    const nos = Object.keys(MAPA.pontos).map(function (id) {
+      const p = MAPA.pontos[id];
+      return (
+        '<g class="no ' + classeNivel(p.historico) + '">' +
+        '<circle cx="' + p.x + '" cy="' + p.y + '" r="22"></circle>' +
+        '<text x="' + p.x + '" y="' + (p.y + 5) + '" text-anchor="middle" class="id-no">' + esc(id) + "</text>" +
+        '<text x="' + p.x + '" y="' + (p.y + 40) + '" text-anchor="middle" class="bairro-no">' + esc(p.bairro) + "</text>" +
+        "</g>"
+      );
+    }).join("");
+
+    el.mapaVisual.innerHTML =
+      '<svg viewBox="0 0 600 320" role="img" aria-label="Mapa esquemático com os pontos E1 a E4 e os trechos T1 a T5. As mesmas informações estão nas tabelas abaixo.">' +
+      linhas + nos + "</svg>";
   }
 
   function listaDeTrechos(rota) {
@@ -162,6 +204,7 @@
     }
 
     html += '<div class="aviso"><strong>Lembrete:</strong> ' + esc(MAPA.textos.aviso) + "</div>";
+    desenharMapa(res.ok ? res.recomendada : null, res.ok ? res.bloqueados : bloqueadosMarcados());
     el.resultado.innerHTML = html;
     el.resultado.hidden = false;
     el.resultado.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -194,5 +237,6 @@
   el.avisoTopo.textContent = MAPA.textos.aviso;
   preencherListas();
   preencherMapa();
+  desenharMapa(null, []);
   el.formulario.addEventListener("submit", aoEnviar);
 })();

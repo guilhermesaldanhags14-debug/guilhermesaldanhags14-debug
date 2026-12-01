@@ -14,9 +14,10 @@ Este arquivo registra os testes da v0.1 e da v0.2. Os critérios (CA) e as regra
 
 - **Data:** 30/11/2026.
 - **Quem executou:** Claude, por script automatizado no navegador (Chromium), que escolheu os campos, clicou em "Calcular rota" e leu o texto da tela.
-- **Testes da lógica (`tests.html` e `node testes.js`):** 27 de 27 aprovados (18 da v0.1 e 9 da v0.2).
+- **Testes da lógica (`tests.html` e `node testes.js`):** 28 de 28 aprovados (18 da v0.1, 9 da v0.2 e 1 do mapa visual, que confere se todo ponto tem posição no desenho).
 - **Conferências da interface da v0.1 (script no Chromium):** 18 de 18 aprovadas, sem erros no console e sem rolagem lateral em tela de celular (375 px). Foram repetidas depois de incluir a v0.2, e continuam aprovadas.
 - **Conferências da interface da v0.2 (script no Chromium):** 13 de 13 aprovadas, também sem erros no console e sem rolagem lateral no celular.
+- **Mapa visual (desenho SVG dos pontos e trechos):** conferido a olho em um print (E1 → E4 com T2 bloqueado). As conferências de interface acima foram repetidas depois dele e continuam aprovadas.
 
 Essa execução automática **não substitui** a execução manual da equipe: cada responsável deve repetir os passos, salvar um print na pasta `evidencias/` (por exemplo `M02.png`) e preencher as duas últimas colunas.
 
