@@ -227,9 +227,9 @@ Cada integrante deverá registrar o que realmente realizou durante o planejament
 
 | Integrante | O que fez nesta etapa | Como conferiu |
 |---|---|---|
-| [Integrante 1] | T01: Consolidou o problema, o usuário principal e o objetivo do projeto. T05: Organizou a documentação e o repositório. | Conferiu se a proposta atende à necessidade de planejamento do deslocamento e se a documentação está organizada. |
-| [Integrante 2] | T02: Revisou os requisitos funcionais e não funcionais. T06: Planejou a entrada e a validação dos pontos. | Conferiu se os requisitos estão ligados às regras e se as entradas inválidas possuem tratamento. |
-| [Integrante 3] | T03: Definiu o mapa de referência, os trechos e as classificações históricas. T07: Planejou o cálculo das rotas. | Conferiu se as classificações e penalidades produzem resultados coerentes com as regras estabelecidas. |
+| Guilherme Saldanha | T01: Consolidou o problema, o usuário principal e o objetivo do projeto. T05: Organizou a documentação e o repositório. | Conferiu se a proposta atende à necessidade de planejamento do deslocamento e se a documentação está organizada. |
+| João Pedro Bandeira | T02: Revisou os requisitos funcionais e não funcionais. T06: Planejou a entrada e a validação dos pontos. | Conferiu se os requisitos estão ligados às regras e se as entradas inválidas possuem tratamento. |
+| Matheus Amazonas | T03: Definiu o mapa de referência, os trechos e as classificações históricas. T07: Planejou o cálculo das rotas. | Conferiu se as classificações e penalidades produzem resultados coerentes com as regras estabelecidas. |
 
 > O registro deverá ser atualizado de acordo com as contribuições reais de cada integrante. Não devem ser registradas atividades que ainda não foram realizadas.
 
