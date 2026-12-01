@@ -1,94 +1,23 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alerta de Enchentes por Bairro</title>
-  <link rel="stylesheet" href="style.css">
-</head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Protótipo acadêmico para consulta de rotas com histórico de alagamento."><title>Alerta de Enchentes por Bairro</title><link rel="stylesheet" href="style.css"></head>
 <body>
-  <header class="topo">
-    <div class="conteudo">
-      <h1>Alerta de Enchentes por Bairro</h1>
-      <p>Planeje seu deslocamento em dias de chuva com base nos pontos que já alagaram antes.</p>
-    </div>
-  </header>
+<header class="top"><div class="container head"><a class="brand" href="index.html"><span class="symbol" aria-hidden="true">≈</span><span>Alerta de Enchentes<br><small>por Bairro</small></span></a><nav><a href="#consulta">Consultar rota</a><a href="#dados">Dados do mapa</a><a href="comunidade.html">Comunidade</a><a href="#sobre">Sobre</a></nav><span class="version">PROTÓTIPO v0.2</span></div></header>
+<main class="container"><div class="mobile-nav"><a href="#consulta">Consultar rota</a><a href="comunidade.html">Comunidade</a></div>
+<section class="intro"><div><p class="eyebrow">FUNDAMENTOS DE PROGRAMAÇÃO</p><h1>Planeje seu trajeto<br>em dias de chuva.</h1><p>Consulte o histórico de alagamentos por trecho e compare os caminhos cadastrados entre os bairros.</p></div><div class="intro-note"><strong>4</strong> pontos de referência <span></span><strong>5</strong> trechos cadastrados</div></section>
+<aside class="notice"><strong>Importante:</strong> <span id="aviso"></span></aside>
+<section id="consulta" class="workspace">
+<div class="card controls"><div class="section-heading"><p class="eyebrow">CONSULTA</p><h2>Defina seu percurso</h2><p>Escolha dois pontos do mapa.</p></div>
+<form id="form" novalidate><label for="origem">Origem</label><select id="origem"></select><label for="destino">Destino</label><select id="destino"></select>
+<label class="option"><input id="evitar" type="checkbox"><span><strong>Evitar trechos com histórico moderado ou alto</strong><small>Preferência de rota · v0.2</small></span></label>
+<details open><summary>Simular bloqueios <span id="blocked-count"></span></summary><div id="bloqueios" class="blocks"></div></details>
+<button class="primary" type="submit">Calcular rotas</button><button class="secondary" type="button" id="reset">Limpar simulação</button></form></div>
+<div class="card map-card"><div class="map-head"><div><p class="eyebrow">MAPA DE REFERÊNCIA</p><h2>Bairros A – D</h2></div><span class="subtle">Não geográfico</span></div><div id="mapa" class="map" aria-label="Representação gráfica simplificada dos bairros e trechos"></div><div id="legend" class="legend"></div><p class="map-caption">Linha destacada: rota selecionada · Linha tracejada: trecho bloqueado</p></div>
+</section>
+<section id="resultado" aria-live="polite" aria-atomic="true"></section>
+<section class="card data" id="dados"><div class="section-heading"><p class="eyebrow">BASE DE DADOS</p><h2>Trechos cadastrados</h2><p>Os custos combinam o tempo de referência e a penalidade histórica.</p></div><div class="filter-bar map-filter"><div><label for="busca-trecho">Buscar trecho ou bairro</label><input id="busca-trecho" type="search" placeholder="Ex.: T1, E2 ou Bairro B"></div><div><label for="filtro-nivel">Nível de atenção</label><select id="filtro-nivel"><option value="">Todos os níveis</option><option value="alto">Alto</option><option value="moderado">Moderado</option><option value="baixo">Baixo</option><option value="sem">Sem registro</option></select></div></div><p id="contagem-trechos" class="fine filter-count" role="status"></p><div class="table-wrap"><table><thead><tr><th>Trecho</th><th>Ligação</th><th>Tempo</th><th>Histórico</th><th>Penalidade</th><th>Custo</th></tr></thead><tbody id="tabela"></tbody></table></div><p class="fine">Sem registro não significa ausência de risco. Valores ilustrativos, sem medições reais.</p></section>
+<section class="about" id="sobre"><article class="card"><p class="eyebrow">COMO FUNCIONA</p><h2>Uma comparação de caminhos</h2><p>O algoritmo percorre os caminhos possíveis nos dois sentidos, exclui trechos bloqueados e soma tempo e penalidades. Menor custo vence; em empate, menor tempo.</p><p>A versão 0.2 inclui filtros por atenção, busca de trechos e registros feitos pela comunidade. Também tenta evitar trechos moderados e altos; caso não haja alternativa, exibe a rota da versão 0.1 com um aviso.</p><a href="tests.html">Consultar testes do projeto</a></article><article class="card"><p class="eyebrow">SEGURANÇA</p><h2>Antes de sair</h2><p id="orientacao"></p><p>O sistema não utiliza GPS, monitoramento em tempo real ou alertas oficiais. Nenhuma rota indicada é uma garantia de segurança.</p></article></section>
+</main><footer><div class="container"><strong>Alerta de Enchentes por Bairro</strong><p>Projeto acadêmico · Guilherme Saldanha, João Pedro Bandeira e Matheus Amazonas</p></div></footer>
+<script src="mapa.js"></script><script src="regras.js"></script><script src="script.js"></script></body></html>
 
-  <main class="conteudo">
-    <section class="aviso" role="note" aria-label="Aviso importante">
-      <strong>Importante:</strong>
-      <span id="aviso-topo"></span>
-    </section>
 
-    <section class="cartao" aria-labelledby="titulo-consulta">
-      <h2 id="titulo-consulta">Consultar deslocamento</h2>
-
-      <form id="formulario" novalidate>
-        <div class="campos">
-          <div class="campo">
-            <label for="origem">Origem</label>
-            <select id="origem" name="origem"></select>
-          </div>
-          <div class="campo">
-            <label for="destino">Destino</label>
-            <select id="destino" name="destino"></select>
-          </div>
-        </div>
-
-        <fieldset class="bloqueios">
-          <legend>Simular trecho bloqueado <span class="opcional">(opcional)</span></legend>
-          <p class="ajuda">Marque um trecho para ver como a rota muda se ele ficar intransitável. É só uma simulação.</p>
-          <div id="lista-bloqueios" class="lista-bloqueios"></div>
-        </fieldset>
-
-        <fieldset class="opcao">
-          <legend>Preferência de rota <span class="opcional">(opcional)</span></legend>
-          <label class="opcao-linha">
-            <input type="checkbox" id="evitar-atencao" name="evitar-atencao">
-            Evitar trechos com histórico moderado ou alto
-          </label>
-          <p class="ajuda">Se existir rota sem esses trechos, ela é usada. Se não existir, o sistema avisa e mostra a rota recomendada sem a opção.</p>
-        </fieldset>
-
-        <div id="erro" class="erro" role="alert" hidden></div>
-
-        <button type="submit" class="botao">Calcular rota</button>
-      </form>
-    </section>
-
-    <section class="cartao" aria-labelledby="titulo-mapa-visual">
-      <h2 id="titulo-mapa-visual">Mapa visual</h2>
-      <p class="ajuda">Desenho esquemático dos quatro bairros e dos cinco trechos. A cor e o desenho da linha mostram o histórico de cada trecho. Depois de calcular, a rota recomendada aparece em destaque. Dados ilustrativos.</p>
-      <div id="mapa-visual" class="mapa-visual"></div>
-    </section>
-
-    <section id="resultado" class="cartao" aria-live="polite" hidden></section>
-
-    <section class="cartao" aria-labelledby="titulo-mapa">
-      <h2 id="titulo-mapa">Mapa cadastrado</h2>
-      <p class="ajuda">Dados ilustrativos. Não são medições reais nem informações oficiais.</p>
-      <h3>Pontos de referência</h3>
-      <div class="tabela-rolagem">
-        <table id="tabela-pontos"></table>
-      </div>
-      <h3>Trechos</h3>
-      <div class="tabela-rolagem">
-        <table id="tabela-trechos"></table>
-      </div>
-      <h3>Níveis de atenção</h3>
-      <ul id="legenda" class="legenda"></ul>
-    </section>
-  </main>
-
-  <footer class="rodape">
-    <div class="conteudo">
-      <p>Projeto de Fundamentos de Programação. Este sistema não faz previsão do tempo nem emite alertas oficiais.</p>
-      <p><a href="tests.html">Ver testes automáticos</a></p>
-    </div>
-  </footer>
-
-  <script src="mapa.js"></script>
-  <script src="regras.js"></script>
-  <script src="script.js"></script>
-</body>
-</html>
