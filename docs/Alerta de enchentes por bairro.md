@@ -247,7 +247,7 @@ Esta seção deverá registrar o que foi efetivamente implementado, as decisões
 ### Links de referência
 
 - Repositório: https://github.com/guilhermesaldanhags14-debug/guilhermesaldanhags14-debug
-- Solução publicada: file:///Users/guilhermesaldanha/Downloads/guilhermesaldanhags14-debug-main%202/index.html
+- Solução publicada: (https://guilhermesaldanhags14-debug.github.io/guilhermesaldanhags14-debug/)
 - Testes automáticos: `tests.html` e `testes.js` no repositório (registro em `TESTES.md`)
 - Versão no repositório: `v0.1`.
 
