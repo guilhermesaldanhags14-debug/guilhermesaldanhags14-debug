@@ -379,7 +379,7 @@ O registro individual da Entrega 2 deverá apresentar as contribuições efetiva
 |---|---|---|---|
 | Guilherme Saldanha (@guilhermesaldanhags14-debug) | Elaborou a documentação do projeto no repositório do GitHub (definições, requisitos, regras de negócio, critérios de aceitação e o registro da Entrega 2) e escreveu o roteiro da apresentação. A redação e o protótipo contaram com apoio de IA. | guilhermesaldanhags14-debug| [Descrever como conferiu.] |
 | Matheus Amazonas| | @MatheusAmazonas10| Elaborou os slides da apresentação com apoio de IA, organizando os objetivos, requisitos, funcionamento e escopo da aplicação.|
-| [Integrante 3] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
+| João Bandeira | Revisei o README do repositório e ajustei as instruções de como abrir e usar o site. | jpbs3 | Segui as instruções do README do zero, como um usuário novo, e confirmei que levam ao site funcionando. |
 
 ---
 
@@ -437,7 +437,7 @@ O registro deve apresentar as contribuições efetivamente realizadas, com link 
 |---|---|---|---|
 | Guilherme Saldanha (@guilhermesaldanhags14-debug) | Escolheu a melhoria da v0.2 (opção de evitar trechos com histórico moderado ou alto) e atualizou a documentação do projeto com a seção 11, com apoio de IA. | guilhermesaldanhags14-debug | [Descrever como conferiu.] |
 | Matheus Amazonas| Elaboração dos slides, organização das informações do projeto para apresentação e explicação das funcionalidades, regras de negócio e limitações do sistema.| @MatheusAmazonas10| Comparação do conteúdo dos slides com a documentação do projeto.|
-| [Integrante 3] | [Descrever atividade realizada.] | [Link do GitHub] | [Descrever verificação.] |
+| João Pedro Bandeira de Souza | Contribuí com ideias para o projeto, ajudei a definir os problemas e soluções, participei da elaboração da apresentação e também do planejamento dos próximos passos do futuro do site | jpbs3 | Reli no documento o problema e a solução que definimos e conferi se a apresentação estava de acordo com eles. |
 
 ---
 
