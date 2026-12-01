@@ -378,7 +378,7 @@ O registro individual da Entrega 2 deverá apresentar as contribuições efetiva
 | Integrante | O que fez na Entrega 2 | Link da contribuição | Como conferiu |
 |---|---|---|---|
 | Guilherme Saldanha (@guilhermesaldanhags14-debug) | Elaborou o documento do projeto no repositório do GitHub (definições, requisitos, regras de negócio, critérios de aceitação e o registro da Entrega 2) e montou o roteiro da apresentação. A redação teve apoio de IA. | @guilhermesaldanhags14-debug | Leu o documento no GitHub, corrigiu direto no arquivo o que encontrou e conferiu se as tabelas e o roteiro correspondiam ao que o grupo definiu. |
-| Matheus Amazonas | Elaborou os slides da apresentação com apoio de IA, organizando os objetivos, requisitos, funcionamento e escopo da aplicação. | @MatheusAmazonas10 | [Descrever como conferiu.] |
+| Matheus Amazonas | Elaborou os slides da apresentação com apoio de IA, organizando os objetivos, requisitos, funcionamento e escopo da aplicação. | @MatheusAmazonas10 | Conferiu e revisou o conteúdo dos slides, verificando se os objetivos, requisitos, funcionamento e escopo estavam de acordo com a proposta da aplicação.|
 | João Pedro Bandeira | Revisei o README do repositório e ajustei as instruções de como abrir e usar o site. | @jpbs3 | Segui as instruções do README do zero, como um usuário novo, e confirmei que levam ao site funcionando.|
 
 ---
